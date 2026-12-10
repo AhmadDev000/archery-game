@@ -6,7 +6,7 @@ A one-screen archery game made in Unity 2022.3 LTS for Android.
 
 
 
-\## How to play
+&#x20;**How to play**
 
 \- Touch anywhere on the screen and drag \*\*back\*\* (away from the target), then release to fire.
 
@@ -20,7 +20,7 @@ A one-screen archery game made in Unity 2022.3 LTS for Android.
 
 
 
-\## Download
+&#x20;**Download**
 
 The Android APK is on the \[Releases page](../../releases).
 
@@ -28,7 +28,7 @@ To install: download `archery.apk` on your phone, open it, and allow "Install un
 
 
 
-\## Project info
+&#x20;**Project info**
 
 \- Unity version: 2022.3 LTS (3D, Built-in Render Pipeline)
 
@@ -46,7 +46,7 @@ To install: download `archery.apk` on your phone, open it, and allow "Install un
 
 
 
-\## Use of AI tools
+&#x20;**Use of AI tools**
 
 I used \*\*Claude (Anthropic)\*\* as an assistant during this task:
 
