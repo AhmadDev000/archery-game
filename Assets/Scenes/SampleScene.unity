@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 66805760}
   - component: {fileID: 66805759}
   - component: {fileID: 66805758}
+  - component: {fileID: 66805761}
   m_Layer: 0
   m_Name: Bow
   m_TagString: Untagged
@@ -206,6 +207,23 @@ Transform:
   - {fileID: 512035161}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &66805761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66805756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eab63f9a6da3b64bad171574d8cffb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arrowPrefab: {fileID: 979882581162949053, guid: 03ea4868a7a204642a5204a1d0469f5c, type: 3}
+  arrowSpawn: {fileID: 512035161}
+  maxDragDistance: 3
+  maxPower: 20
+  arrowsLeft: 5
 --- !u!1 &254235182
 GameObject:
   m_ObjectHideFlags: 0
