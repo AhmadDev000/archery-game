@@ -4,6 +4,8 @@ public class Arrow : MonoBehaviour
 {
     Rigidbody rb;
     bool stuck;
+    bool resolved;
+    float lifeTime;
     Vector3 lastVelocity;
 
     void Awake()
@@ -18,15 +20,28 @@ public class Arrow : MonoBehaviour
 
     void Update()
     {
+        if (stuck || resolved) return;
+
+        lifeTime += Time.deltaTime;
+
         // Point the arrow along its direction of travel while flying
-        if (!stuck && rb.velocity.sqrMagnitude > 0.1f)
+        if (rb.velocity.sqrMagnitude > 0.1f)
             transform.up = rb.velocity.normalized;
+
+        // Arrow was lost (fell off the world or flew too long): count it as a miss
+        if (transform.position.y < -5f || lifeTime > 10f)
+        {
+            resolved = true;
+            GameManager.Instance.OnArrowResolved(0);
+            Destroy(gameObject);
+        }
     }
 
     void OnCollisionEnter(Collision collision)
     {
-        if (stuck) return;
+        if (stuck || resolved) return;
         stuck = true;
+        resolved = true;
 
         Vector3 dir = lastVelocity.normalized;
         Vector3 hitPoint = collision.GetContact(0).point;
@@ -40,13 +55,13 @@ public class Arrow : MonoBehaviour
         Target target = collision.collider.GetComponentInParent<Target>();
         if (target != null)
         {
-            transform.position += dir * 0.3f;          // push it slightly into the target
-            transform.SetParent(target.transform);     // stay attached to the target
-            GameManager.Instance.AddScore(target.GetPoints(hitPoint));
+            transform.position += dir * 0.3f;        // push it slightly into the target
+            transform.SetParent(target.transform);   // stay attached to the target
+            GameManager.Instance.OnArrowResolved(target.GetPoints(hitPoint));
         }
         else
         {
-            GameManager.Instance.AddScore(0);          // hit the ground: stuck there, no points
+            GameManager.Instance.OnArrowResolved(0); // hit the ground: no points
         }
     }
 }

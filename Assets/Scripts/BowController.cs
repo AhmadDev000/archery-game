@@ -8,8 +8,7 @@ public class BowController : MonoBehaviour
 
     [Header("Shooting")]
     public float maxDragDistance = 3f;   // world units
-    public float maxPower = 20f;         // arrow speed at full drag
-    public int arrowsLeft = 5;
+    public float maxPower = 14f;         // arrow speed at full drag
 
     Vector3 dragStart;
     bool dragging;
@@ -22,7 +21,7 @@ public class BowController : MonoBehaviour
 
     void Update()
     {
-        if (arrowsLeft <= 0) return;
+        if (!GameManager.Instance.CanShoot) return;
 
         if (Input.GetMouseButtonDown(0))
         {
@@ -48,16 +47,15 @@ public class BowController : MonoBehaviour
     Vector3 GetWorldPoint()
     {
         Vector3 p = Input.mousePosition;
-        p.z = -cam.transform.position.z; // distance from camera to the z=0 play plane
+        p.z = -cam.transform.position.z;
         return cam.ScreenToWorldPoint(p);
     }
 
     void Fire(Vector3 dir, float power)
     {
-        arrowsLeft--;
+        GameManager.Instance.OnArrowFired();
         GameObject arrow = Instantiate(arrowPrefab, arrowSpawn.position, Quaternion.identity);
-        arrow.transform.up = dir; // a cylinder's long axis is Y, so this points the arrow along its flight direction
+        arrow.transform.up = dir;
         arrow.GetComponent<Rigidbody>().velocity = dir * power;
-        Debug.Log("Fired! Arrows left: " + arrowsLeft);
     }
 }
