@@ -222,7 +222,7 @@ MonoBehaviour:
   arrowPrefab: {fileID: 979882581162949053, guid: 03ea4868a7a204642a5204a1d0469f5c, type: 3}
   arrowSpawn: {fileID: 512035161}
   maxDragDistance: 3
-  maxPower: 20
+  maxPower: 14
 --- !u!1 &148341363
 GameObject:
   m_ObjectHideFlags: 0
